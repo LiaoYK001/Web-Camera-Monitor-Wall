@@ -1,7 +1,7 @@
 # 任务与认领 / Tasks and ownership
 
 > 自动生成，勿手改；唯一数据源为 [state.json](state.json)。
-> 快照版本 306 · 2026-11-21T21:36:27+08:00（UTC+08）
+> 快照版本 310 · 2026-11-21T22:00:16+08:00（UTC+08）
 
 [总览](STATUS.md) · [路线图](ROADMAP.md) · [任务](TASKS.md) · [日志](DEVLOG.md) · [交接](HANDOFF.md) · [协作规则](PLAYBOOK.md)
 
@@ -57,7 +57,7 @@
 | HANDOFF-005 | P1 | 完成 | — | 交接本地 Qwen 并接入 Windows CI 回执检查 / hand off to local Qwen and add Windows CI receipt checks | — |
 | T3-001 | P1 | 完成 | — | 接入 T3 模型路由与本地 Pi 备用 / configure T3 routing and local Pi fallback | — |
 | T3-002 | P1 | 完成 | — | 本地 Qwen 直用真实模型 ID / use the native local Qwen model ID | T3-001 |
-| V51-015 | P1 | 阻塞 | codex-v51-director-20261121-a | 恢复 Program 切换停滞的可归因诊断 / restore actionable Program TAKE stall diagnostics | — |
+| V51-015 | P1 | 进行中 | codex-v51-director-20261121-a | 恢复 Program 切换停滞的可归因诊断 / restore actionable Program TAKE stall diagnostics | — |
 
 ## COORD-001 · 建立统一任务账本、开发日志、认领和交接机制
 
@@ -441,7 +441,7 @@
 
 ## V51-007 · 加固双目录加密备份的中间故障一致性与安全重试 / harden dual-directory backup swap consistency and safe retry
 
-- 修改范围：`backup/encrypted_backup.py`, `tests/test_encrypted_backup.py`, `native-host/scripts/native_updater.py`, `native-host/tests/test_native_updater.py`, `native-host/scripts/product_supervisor.py`, `native-host/tests/test_complete_supervisor.py`, `native-host/tests/backup_restore_windows.py`
+- 修改范围：`backup/encrypted_backup.py`, `tests/test_encrypted_backup.py`, `native-host/scripts/native_updater.py`, `native-host/tests/test_native_updater.py`, `native-host/tests/test_complete_supervisor.py`, `native-host/tests/backup_restore_windows.py`
 - 验收：两目录交换的崩溃/失败后要么完全旧状态要么完全新状态；中断日志可被下次 restore 自动收敛或明确拒绝；失败不残留 activated 目录；native 存档必须成对恢复；config-only 旧存档仍可用；本机 unittest 覆盖中间失败与崩溃恢复。
 - 下一步：#67 合入 dev 后把 #70 base 改为 dev 并派发带 backup_restore_windows 门禁的 Windows 运行。
 - 阻塞：无
@@ -451,7 +451,7 @@
 
 ## V51-008 · 把 Program 合成输出验收落到用户实际收到的产物 / accept Program output from the delivered recording and stream
 
-- 修改范围：`native-host/src/product_output.cpp`, `native-host/src/product_window.cpp`, `native-host/src/product_scene.hpp`, `native-host/src/product_scene.cpp`, `native-host/tests/product_windows.py`, `native-host/tests/pixel_windows.py`, `native-host/tests/test_build_contract.py`, `native-host/tests/test_pixels.py`, `tests/run-public-audit.sh`, `tests/run-public-audit.ps1`, `docs/windows-obs-parity-execution.md`
+- 修改范围：`native-host/src/product_output.cpp`, `native-host/src/product_scene.hpp`, `native-host/src/product_scene.cpp`, `native-host/tests/product_windows.py`, `native-host/tests/pixel_windows.py`, `native-host/tests/test_build_contract.py`, `native-host/tests/test_pixels.py`, `tests/run-public-audit.sh`, `tests/run-public-audit.ps1`, `docs/windows-obs-parity-execution.md`
 - 验收：安装后应用里两路不同频率音调在录制文件与回环 WHIP 流中可解码：选中总线有预期音调、未选总线无串音、视频帧持续推进；逐轨静音/增益/偏移生效并如实区分配置到达与声学实测；录像目录失败与 WHIP 断线给出有界错误并回收编码器、服务与 MediaMTX；纯 RTSP 监看时不启动 Program 输出子进程；回执绑定源码 SHA 与安装包。
 - 下一步：rc.74 结束后读 entry-ui/restore/installed-ui/nsis/restore-pair/legacy-import/lan/updater/upgraded-ui/size-split 全部回执；齐了把合并材料交 Codex 主线程审阅换基与合并顺序。rc.72 journal 间隙声明保留，需主线程产品侧结论。
 - 阻塞：无
@@ -561,10 +561,10 @@
 
 ## V51-015 · 恢复 Program 切换停滞的可归因诊断 / restore actionable Program TAKE stall diagnostics
 
-- 修改范围：`native-host/patches/obs-32.1.2-product-frontend.patch`, `docs/qualification/v51-rc73-merge-materials.md`
+- 修改范围：`native-host/patches/obs-32.1.2-product-frontend.patch`, `docs/qualification/v51-rc73-merge-materials.md`, `native-host/scripts/product_supervisor.py`, `native-host/src/product_window.cpp`
 - 验收：本地复现 Windows 有符号帧摘要丢失并修复；用 Windows 同窗逐格宿主证据定位停滞层，保持原像素门禁和崩溃披露
-- 下一步：协调后在 codex/v51-program-diagnostics 合入受限探针转发、逐帧 reset 与原画布投影；验证正常启动探针禁用，测试启动收到同 boot 多帧样本；最后派一轮新 SHA Windows，原像素判定原样保留。
-- 阻塞：探针环境转发涉及 V51-007 的 product_supervisor.py，离屏纹理重置与采样核验涉及 V51-008 的 product_window.cpp/product_windows.py；两任务仍有原负责人，需协调交接这些诊断改动。
-- 证据：分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md
-- 最新记录：rc.78（9460829）、rc.84/85（bae0610）确认为逐格探针未启用，重捕请求不等于宿主采样。发现离屏纹理未 reset 与缩小画布投影会使启用后的探针失真。已独立修复 Windows 高位摘要符号扩展 e96090c，旧 ABI 模拟失败、新通过；停滞和发布断开 AV 继续开放。
-- 最近更新：2026-11-21T21:36:27+08:00
+- 下一步：读取 rc.86 同 SHA 回执：python3 scripts/v51-ci-gate.py 44911589849 --sha 190e67e89a34cab66627a5bd608e7473e56627a9 --version 5.1.0-rc.86；若发生像素失败，读取诊断重捕的 probeOnWindow.renderProbe 与错误分类，验证是否为新鲜逐格读回。
+- 阻塞：无
+- 证据：分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md；rc.86 run 44911589849 in_progress @ 190e67e89a34cab66627a5bd608e7473e56627a9，product_mode=true complete=true soak_minutes=0；前端转发五组本地用例、完整 supervisor 合同、test_build_contract 63/63、git apply --check 和 diff --check 通过。
+- 最新记录：两处已授权诊断变更提交并推送，rc.86 Windows 已运行；原验收断言保留。
+- 最近更新：2026-11-21T22:00:16+08:00

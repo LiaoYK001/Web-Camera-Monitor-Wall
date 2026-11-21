@@ -1,12 +1,36 @@
 # 开发日志 / Development log
 
 > 自动生成，勿手改；唯一数据源为 [state.json](state.json)。
-> 快照版本 306 · 2026-11-21T21:36:27+08:00（UTC+08）
+> 快照版本 310 · 2026-11-21T22:00:16+08:00（UTC+08）
 
 [总览](STATUS.md) · [路线图](ROADMAP.md) · [任务](TASKS.md) · [日志](DEVLOG.md) · [交接](HANDOFF.md) · [协作规则](PLAYBOOK.md)
 
 既有产品开发历史继续保留在 [原始执行记录](../windows-obs-parity-execution.md)，不把本轮文档工作当作产品验证。
 
+## #310 · 2026-11-21T22:00:16+08:00 · update
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：两处已授权诊断变更提交并推送，rc.86 Windows 已运行；原验收断言保留。
+- 证据：rc.86 run 44911589849 in_progress @ 190e67e89a34cab66627a5bd608e7473e56627a9，product_mode=true complete=true soak_minutes=0；前端转发五组本地用例、完整 supervisor 合同、test_build_contract 63/63、git apply --check 和 diff --check 通过。
+- 源码：`83f67d6c026d8c731b51da8e4d59384384bec9bd`
+## #309 · 2026-11-21T21:58:32+08:00 · claim
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：接手两处诊断，分支 codex/v51-program-diagnostics；复跑现有 Windows 完整候选门禁。
+- 证据：无新增验收证据
+- 源码：`83f67d6c026d8c731b51da8e4d59384384bec9bd`
+## #308 · 2026-11-21T21:58:32+08:00 · update
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：用户确认两处诊断范围移交，重新认领后实施。
+- 证据：无新增验收证据
+- 源码：`83f67d6c026d8c731b51da8e4d59384384bec9bd`
+## #307 · 2026-11-21T21:58:32+08:00 · update
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：用户明确同意把 supervisor 探针环境转发与宿主离屏探针两处诊断交给 Codex；这两文件的诊断改动转 V51-015，原任务负责人、状态、其他文件和验收保留。
+- 证据：无新增验收证据
+- 源码：`83f67d6c026d8c731b51da8e4d59384384bec9bd`
 ## #306 · 2026-11-21T21:36:27+08:00 · update
 
 - Agent：`codex-v51-director-20261121-a`；任务：`V51-015`

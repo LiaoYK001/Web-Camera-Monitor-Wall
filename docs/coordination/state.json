@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 306,
-  "updated_at": "2026-11-21T21:36:27+08:00",
+  "revision": 310,
+  "updated_at": "2026-11-21T22:00:16+08:00",
   "project": "monitor_wall_czl",
   "baseline_revision": "24fd012ea8ee130ffb9d42473c489d708c9326c3",
   "summary": "当前继续Windows x64 v5.1完整修复与正式交付准备；用户主要Windows验证使用v5.1。rc.1发行/基础门禁属实，但审查复现迁移/更新缺陷，完整声音、合成输出、远端/离线等仍需开发；不以历史候选或版本号认定完整通过。v4.5/rc.1公开字节与暂停平台不变。",
@@ -1216,7 +1216,6 @@
         "tests/test_encrypted_backup.py",
         "native-host/scripts/native_updater.py",
         "native-host/tests/test_native_updater.py",
-        "native-host/scripts/product_supervisor.py",
         "native-host/tests/test_complete_supervisor.py",
         "native-host/tests/backup_restore_windows.py"
       ],
@@ -1257,7 +1256,6 @@
       "owner": "qwen38-next-v51-20261120-02",
       "scope": [
         "native-host/src/product_output.cpp",
-        "native-host/src/product_window.cpp",
         "native-host/src/product_scene.hpp",
         "native-host/src/product_scene.cpp",
         "native-host/tests/product_windows.py",
@@ -1618,23 +1616,26 @@
       "milestone": "R3",
       "title": "恢复 Program 切换停滞的可归因诊断 / restore actionable Program TAKE stall diagnostics",
       "priority": "P1",
-      "status": "blocked",
+      "status": "in_progress",
       "owner": "codex-v51-director-20261121-a",
       "scope": [
         "native-host/patches/obs-32.1.2-product-frontend.patch",
-        "docs/qualification/v51-rc73-merge-materials.md"
+        "docs/qualification/v51-rc73-merge-materials.md",
+        "native-host/scripts/product_supervisor.py",
+        "native-host/src/product_window.cpp"
       ],
       "depends_on": [],
       "acceptance": [
         "本地复现 Windows 有符号帧摘要丢失并修复；用 Windows 同窗逐格宿主证据定位停滞层，保持原像素门禁和崩溃披露"
       ],
       "evidence": [
-        "分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md"
+        "分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md",
+        "rc.86 run 44911589849 in_progress @ 190e67e89a34cab66627a5bd608e7473e56627a9，product_mode=true complete=true soak_minutes=0；前端转发五组本地用例、完整 supervisor 合同、test_build_contract 63/63、git apply --check 和 diff --check 通过。"
       ],
-      "blocker": "探针环境转发涉及 V51-007 的 product_supervisor.py，离屏纹理重置与采样核验涉及 V51-008 的 product_window.cpp/product_windows.py；两任务仍有原负责人，需协调交接这些诊断改动。",
-      "next_step": "协调后在 codex/v51-program-diagnostics 合入受限探针转发、逐帧 reset 与原画布投影；验证正常启动探针禁用，测试启动收到同 boot 多帧样本；最后派一轮新 SHA Windows，原像素判定原样保留。",
-      "updated_at": "2026-11-21T21:36:27+08:00",
-      "last_note": "rc.78（9460829）、rc.84/85（bae0610）确认为逐格探针未启用，重捕请求不等于宿主采样。发现离屏纹理未 reset 与缩小画布投影会使启用后的探针失真。已独立修复 Windows 高位摘要符号扩展 e96090c，旧 ABI 模拟失败、新通过；停滞和发布断开 AV 继续开放。"
+      "blocker": "",
+      "next_step": "读取 rc.86 同 SHA 回执：python3 scripts/v51-ci-gate.py 44911589849 --sha 190e67e89a34cab66627a5bd608e7473e56627a9 --version 5.1.0-rc.86；若发生像素失败，读取诊断重捕的 probeOnWindow.renderProbe 与错误分类，验证是否为新鲜逐格读回。",
+      "updated_at": "2026-11-21T22:00:16+08:00",
+      "last_note": "两处已授权诊断变更提交并推送，rc.86 Windows 已运行；原验收断言保留。"
     }
   ],
   "events": [
@@ -5164,6 +5165,48 @@
         "分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md"
       ],
       "git_revision": "c2ab29f3554f24707d7a274b4712a27a5d3b719e"
+    },
+    {
+      "sequence": 307,
+      "at": "2026-11-21T21:58:32+08:00",
+      "agent": "codex-v51-director-20261121-a",
+      "task": "V51-015",
+      "action": "update",
+      "note": "用户明确同意把 supervisor 探针环境转发与宿主离屏探针两处诊断交给 Codex；这两文件的诊断改动转 V51-015，原任务负责人、状态、其他文件和验收保留。",
+      "evidence": [],
+      "git_revision": "83f67d6c026d8c731b51da8e4d59384384bec9bd"
+    },
+    {
+      "sequence": 308,
+      "at": "2026-11-21T21:58:32+08:00",
+      "agent": "codex-v51-director-20261121-a",
+      "task": "V51-015",
+      "action": "update",
+      "note": "用户确认两处诊断范围移交，重新认领后实施。",
+      "evidence": [],
+      "git_revision": "83f67d6c026d8c731b51da8e4d59384384bec9bd"
+    },
+    {
+      "sequence": 309,
+      "at": "2026-11-21T21:58:32+08:00",
+      "agent": "codex-v51-director-20261121-a",
+      "task": "V51-015",
+      "action": "claim",
+      "note": "接手两处诊断，分支 codex/v51-program-diagnostics；复跑现有 Windows 完整候选门禁。",
+      "evidence": [],
+      "git_revision": "83f67d6c026d8c731b51da8e4d59384384bec9bd"
+    },
+    {
+      "sequence": 310,
+      "at": "2026-11-21T22:00:16+08:00",
+      "agent": "codex-v51-director-20261121-a",
+      "task": "V51-015",
+      "action": "update",
+      "note": "两处已授权诊断变更提交并推送，rc.86 Windows 已运行；原验收断言保留。",
+      "evidence": [
+        "rc.86 run 44911589849 in_progress @ 190e67e89a34cab66627a5bd608e7473e56627a9，product_mode=true complete=true soak_minutes=0；前端转发五组本地用例、完整 supervisor 合同、test_build_contract 63/63、git apply --check 和 diff --check 通过。"
+      ],
+      "git_revision": "83f67d6c026d8c731b51da8e4d59384384bec9bd"
     }
   ]
 }
