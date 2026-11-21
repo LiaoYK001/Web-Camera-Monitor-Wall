@@ -1,12 +1,30 @@
 # 开发日志 / Development log
 
 > 自动生成，勿手改；唯一数据源为 [state.json](state.json)。
-> 快照版本 303 · 2026-11-21T09:42:33+08:00（UTC+08）
+> 快照版本 306 · 2026-11-21T21:36:27+08:00（UTC+08）
 
 [总览](STATUS.md) · [路线图](ROADMAP.md) · [任务](TASKS.md) · [日志](DEVLOG.md) · [交接](HANDOFF.md) · [协作规则](PLAYBOOK.md)
 
 既有产品开发历史继续保留在 [原始执行记录](../windows-obs-parity-execution.md)，不把本轮文档工作当作产品验证。
 
+## #306 · 2026-11-21T21:36:27+08:00 · update
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：rc.78（9460829）、rc.84/85（bae0610）确认为逐格探针未启用，重捕请求不等于宿主采样。发现离屏纹理未 reset 与缩小画布投影会使启用后的探针失真。已独立修复 Windows 高位摘要符号扩展 e96090c，旧 ABI 模拟失败、新通过；停滞和发布断开 AV 继续开放。
+- 证据：分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md
+- 源码：`c2ab29f3554f24707d7a274b4712a27a5d3b719e`
+## #305 · 2026-11-21T21:29:22+08:00 · claim
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：基线栈顶 bae0610，rc.84/85 逐格宿主探针无样本；先单独修复 OBS 帧身份诊断并复核 Windows 停滞证据。
+- 证据：无新增验收证据
+- 源码：`c2ab29f3554f24707d7a274b4712a27a5d3b719e`
+## #304 · 2026-11-21T21:29:22+08:00 · add
+
+- Agent：`codex-v51-director-20261121-a`；任务：`V51-015`
+- 记录：用户要求 Codex 统筹 v5.1 续作；本任务负责独立 OBS 集成诊断修改，V51-007/008 原认领范围保留。
+- 证据：无新增验收证据
+- 源码：`c2ab29f3554f24707d7a274b4712a27a5d3b719e`
 ## #303 · 2026-11-21T09:42:33+08:00 · log
 
 - Agent：`qwen38-next-v51-20261120-02`；任务：`V51-008`

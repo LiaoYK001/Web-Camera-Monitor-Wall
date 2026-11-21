@@ -1,7 +1,7 @@
 # 任务与认领 / Tasks and ownership
 
 > 自动生成，勿手改；唯一数据源为 [state.json](state.json)。
-> 快照版本 303 · 2026-11-21T09:42:33+08:00（UTC+08）
+> 快照版本 306 · 2026-11-21T21:36:27+08:00（UTC+08）
 
 [总览](STATUS.md) · [路线图](ROADMAP.md) · [任务](TASKS.md) · [日志](DEVLOG.md) · [交接](HANDOFF.md) · [协作规则](PLAYBOOK.md)
 
@@ -57,6 +57,7 @@
 | HANDOFF-005 | P1 | 完成 | — | 交接本地 Qwen 并接入 Windows CI 回执检查 / hand off to local Qwen and add Windows CI receipt checks | — |
 | T3-001 | P1 | 完成 | — | 接入 T3 模型路由与本地 Pi 备用 / configure T3 routing and local Pi fallback | — |
 | T3-002 | P1 | 完成 | — | 本地 Qwen 直用真实模型 ID / use the native local Qwen model ID | T3-001 |
+| V51-015 | P1 | 阻塞 | codex-v51-director-20261121-a | 恢复 Program 切换停滞的可归因诊断 / restore actionable Program TAKE stall diagnostics | — |
 
 ## COORD-001 · 建立统一任务账本、开发日志、认领和交接机制
 
@@ -557,3 +558,13 @@
 - 证据：T3 隔离仓库实测读写、git diff --check 与逐字节比对通过；Strata 四次 HTTP 200 请求均记录原始 Qwen ID；正式 T3 Provider 目录已注册同名自定义项；脱敏回执 ~/.local/share/t3-integrations/20261120-qwen-direct-id/verification.json。
 - 最新记录：正式 T3 已加载 Qwen 3.8 Flash Next（本地），请求直接使用 qwen3.8-flash-next-gyro-gyro-m。已同步项目委派 ID 和优先使用真实模型名称、ID 的配置原则。
 - 最近更新：2026-11-20T15:25:21+08:00
+
+## V51-015 · 恢复 Program 切换停滞的可归因诊断 / restore actionable Program TAKE stall diagnostics
+
+- 修改范围：`native-host/patches/obs-32.1.2-product-frontend.patch`, `docs/qualification/v51-rc73-merge-materials.md`
+- 验收：本地复现 Windows 有符号帧摘要丢失并修复；用 Windows 同窗逐格宿主证据定位停滞层，保持原像素门禁和崩溃披露
+- 下一步：协调后在 codex/v51-program-diagnostics 合入受限探针转发、逐帧 reset 与原画布投影；验证正常启动探针禁用，测试启动收到同 boot 多帧样本；最后派一轮新 SHA Windows，原像素判定原样保留。
+- 阻塞：探针环境转发涉及 V51-007 的 product_supervisor.py，离屏纹理重置与采样核验涉及 V51-008 的 product_window.cpp/product_windows.py；两任务仍有原负责人，需协调交接这些诊断改动。
+- 证据：分支 codex/v51-program-diagnostics @ e96090c；build_contract 63/63，test_pixels 29 pass/2 skip，test_encrypted_backup 14/14，complete supervisor PASS；pinned OBS patch git apply --check；docs/qualification/v51-rc73-merge-materials.md
+- 最新记录：rc.78（9460829）、rc.84/85（bae0610）确认为逐格探针未启用，重捕请求不等于宿主采样。发现离屏纹理未 reset 与缩小画布投影会使启用后的探针失真。已独立修复 Windows 高位摘要符号扩展 e96090c，旧 ABI 模拟失败、新通过；停滞和发布断开 AV 继续开放。
+- 最近更新：2026-11-21T21:36:27+08:00
